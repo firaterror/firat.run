@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
+/* -------------------------------------------------------------------------
+   Tokens. One neutral ramp, no accent hue: hierarchy comes from contrast,
+   weight and spacing — not color.
+   ------------------------------------------------------------------------- */
+/* Dark is the default. Light is opt-in via the toggle (data-theme="light" on <html>). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0c0c0d;
+  --surface: #131315; /* sidebar, code */
+  --hover: rgb(255 255 255 / 0.05);
+  --active: rgb(255 255 255 / 0.085);
+  --text: #f2f2f3;
+  --text-2: #a8a8ad; /* body copy */
+  --text-3: #6d6d73; /* meta, dates */
+  --line: rgb(255 255 255 / 0.075);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --material: rgb(19 19 21 / 0.7);
+  --ring: rgb(255 255 255 / 0.6);
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="light"] {
+  --bg: #fbfbfa;
+  --surface: #f3f3f1;
+  --hover: rgb(0 0 0 / 0.045);
+  --active: rgb(0 0 0 / 0.07);
+  --text: #1d1d1f;
+  --text-2: #55555a;
+  --text-3: #8a8a8f;
+  --line: rgb(0 0 0 / 0.075);
+  --line-strong: rgb(0 0 0 / 0.14);
+  --material: rgb(251 251 250 / 0.72);
+  --ring: rgb(0 0 0 / 0.5);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Switching themes cross-fades the whole page instead of flashing between
+   two brightness levels. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: ease;
+}
+
+@media (prefers-contrast: more) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --text-2: var(--text);
+    --text-3: var(--text-2);
+    --line: var(--line-strong);
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.6;
+  letter-spacing: -0.003em;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Tabular figures anywhere numbers line up. */
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Translucent chrome. Content scrolls underneath. */
+.material {
+  background: var(--material);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Press feedback, on pointer-down — not on release. */
+.pressable {
+  transition:
+    transform 120ms var(--ease-out-quint),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Text links inside copy: quiet underline that firms up on hover. */
+.link {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* -------------------------------------------------------------------------
+   Long-form writing
+   ------------------------------------------------------------------------- */
+.prose {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--text-2);
+}
+.prose > * + * {
+  margin-top: 1.15em;
+}
+.prose :is(h2, h3) {
+  color: var(--text);
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+.prose h2 {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  letter-spacing: -0.014em;
+  margin-top: 2.4em;
+}
+.prose h3 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-top: 2em;
+}
+.prose :is(h2, h3) + * {
+  margin-top: 0.6em;
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose a {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.25em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--text-3);
+}
+.prose li > p {
+  margin: 0;
+}
+.prose blockquote {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 1em;
+  color: var(--text-2);
+  font-style: italic;
+}
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin: 2.5em 0;
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--text);
+  overflow-x: auto;
+  padding: 1rem 1.125rem;
+}
+.prose img {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.prose table {
+  width: 100%;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+}
+.prose :is(th, td) {
+  text-align: left;
+  padding: 0.5em 0.75em 0.5em 0;
+  border-bottom: 1px solid var(--line);
+}
+.prose th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
 }

@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# firat — personal site
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router, Cache Components) · Tailwind CSS 4 · Contentful · Motion
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs without any setup: until Contentful is configured, the blog serves one local
+sample post (`lib/content.ts`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What                                    | Where                       |
+| --------------------------------------- | --------------------------- |
+| Name, role, links, nav, companies list  | `lib/site.ts`               |
+| Home intro                              | `app/page.tsx`              |
+| Experience, projects, toolbox           | `app/work/page.tsx`         |
+| Colors, type, prose styles              | `app/globals.css`           |
 
-## Learn More
+## Contentful
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a space, then a content type with id **`post`**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   | Field          | ID              | Type                      |
+   | -------------- | --------------- | ------------------------- |
+   | Title          | `title`         | Short text, required      |
+   | Slug           | `slug`          | Short text, required, unique |
+   | Excerpt        | `excerpt`       | Long text                 |
+   | Published date | `publishedDate` | Date & time, required     |
+   | Body           | `body`          | Rich text                 |
+   | External URL   | `externalUrl`   | Short text (optional — for posts on Medium; they link out instead of getting a page) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Copy `.env.example` to `.env.local` and fill in the Space ID and the **Content Delivery API**
+   token (Settings → API keys).
 
-## Deploy on Vercel
+3. Optional, for instant updates after publishing: Settings → Webhooks →
+   `POST https://<domain>/api/revalidate` with header
+   `x-revalidate-secret: <CONTENTFUL_REVALIDATE_SECRET>`, triggered on entry publish/unpublish.
+   Without it, content refreshes within an hour.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+In the rich text editor, a paragraph formatted entirely as `code` renders as a code block with a
+copy button. H2/H3 headings get anchor links. Embedded images are served through `next/image`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Design notes
+
+- One neutral ramp and no accent color: hierarchy comes from contrast, weight and spacing.
+  Light and dark follow the system setting.
+- Feedback on pointer-down (`.pressable`); the active nav pill moves on a critically damped
+  spring; the mobile menu grows out of its button and shrinks back into it.
+- Respects `prefers-reduced-motion`, `prefers-reduced-transparency` and `prefers-contrast`.
+- Keys `1` `2` `3` switch sections.
+- RSS at `/writing/feed.xml`, sitemap at `/sitemap.xml`.
