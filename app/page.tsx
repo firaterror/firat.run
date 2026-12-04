@@ -23,9 +23,9 @@ export default async function Home() {
 
       <div className="mt-6 space-y-4 text-[15.5px] leading-[1.7] text-pretty text-fg-2">
         <p>
-          I’m Firat, a Computer Engineering student at Algonquin College in Ottawa. For {years} years I’ve
-          been reporting vulnerabilities to more than 30 companies through bug bounty and disclosure programs. Mostly XSS,
-          race conditions, IDOR, broken object-level authorization and account takeovers.
+          I’m Firat, a Computer Engineering student at Algonquin College in Ottawa. I have over {years} years of hands-on manual penetration testing experience
+          and have reported vulnerabilities to more than 30 companies through bug bounty and disclosure programs. My primary areas of focus include XSS,
+          race conditions, IDOR, broken object-level authorization, and account takeovers.
         </p>
         <p>
           Knowing how things break changed how I build them. Lately that’s{" "}

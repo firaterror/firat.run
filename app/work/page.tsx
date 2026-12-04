@@ -20,7 +20,7 @@ function Entry({
   id?: string;
   when?: string;
   title: string;
-  subtitle: string;
+  subtitle: ReactNode;
   links?: { label: string; href: string }[];
   children?: ReactNode;
 }) {
@@ -71,7 +71,16 @@ export default async function WorkPage() {
       </PageHeader>
 
       <Section title="Security" className="mt-0!">
-        <Entry id="security" when={`2022 — now · ${years} yrs`} title="Independent security researcher" subtitle="HackerOne and vulnerability disclosure programs">
+        <Entry
+          id="security"
+          when={`2022 — now · ${years} yrs`}
+          title="Independent security researcher"
+          subtitle={
+            <>
+              <External href="https://hackerone.com/error?type=user">HackerOne</External> and vulnerability disclosure programs
+            </>
+          }
+        >
           <p>
             Acknowledged and paid by more than 30 companies for vulnerabilities reported through their bug
             bounty and disclosure programs, including{" "}
