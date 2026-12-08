@@ -45,6 +45,28 @@
   animation-timing-function: ease;
 }
 
+/* The theme pill gets its own layer in the view transition, so it slides
+   between sun and moon while the page cross-fades around it. Without view
+   transitions, a plain CSS transition moves it instead. */
+.theme-pill {
+  view-transition-name: theme-pill;
+  transition: translate 300ms var(--ease-out-quint);
+}
+@supports (view-transition-name: none) {
+  .theme-pill {
+    transition: none;
+  }
+}
+::view-transition-group(theme-pill) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(theme-pill) {
+    animation: none;
+  }
+}
+
 @media (prefers-contrast: more) {
   :root {
     --text-2: var(--text);

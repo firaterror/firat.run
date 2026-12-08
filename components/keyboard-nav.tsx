@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { nav } from "@/lib/site";
 
-/** Press 1–3 to jump between sections. Stays out of the way while typing. */
+/** Press 1–4 to jump between sections. Stays out of the way while typing. */
 export function KeyboardNav() {
   const router = useRouter();
 

@@ -6,8 +6,8 @@ import { getSecurityYears } from "@/lib/experience";
 import { acknowledgedBy, links } from "@/lib/site";
 
 const highlights = [
-  { href: "/work#sistem", title: "Sistem", detail: "AI sales-execution SaaS", meta: "" },
   { href: "/work#security", title: "Security research", detail: "HackerOne & disclosure programs", meta: "2022 — now" },
+  { href: "/work#sistem", title: "Sistem", detail: "AI sales-execution SaaS", meta: "" },
   { href: "/work#education", title: "Algonquin College", detail: "Computer Engineering", meta: "2027" },
 ];
 

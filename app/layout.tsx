@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Sidebar />
           <div className="min-w-0 flex-1">
             <MobileHeader />
-            <main className="mx-auto max-w-[640px] px-5 pt-8 pb-28 sm:px-8 lg:pt-24">{children}</main>
+            {children}
           </div>
         </div>
         <KeyboardNav />

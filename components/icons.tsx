@@ -38,6 +38,19 @@ export const WorkIcon = (props: P) => (
   </svg>
 );
 
+export const BookmarkIcon = (props: P) => (
+  <svg {...base(props)}>
+    <path d="M4 2.5h8a.5.5 0 0 1 .5.5v10.5L8 10.75 3.5 13.5V3a.5.5 0 0 1 .5-.5Z" />
+  </svg>
+);
+
+export const LinkIcon = (props: P) => (
+  <svg {...base({ width: 12, height: 12, viewBox: "0 0 12 12", ...props })}>
+    <path d="M5 7a2.25 2.25 0 0 0 3.2.1l1.6-1.6a2.25 2.25 0 0 0-3.2-3.2l-.6.6" />
+    <path d="M7 5a2.25 2.25 0 0 0-3.2-.1L2.2 6.5a2.25 2.25 0 0 0 3.2 3.2l.6-.6" />
+  </svg>
+);
+
 export const ArrowUpRight = (props: P) => (
   <svg {...base({ width: 12, height: 12, viewBox: "0 0 12 12", ...props })}>
     <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
@@ -74,4 +87,5 @@ export const navIcons = {
   "/": HomeIcon,
   "/writing": WritingIcon,
   "/work": WorkIcon,
+  "/bookmarks": BookmarkIcon,
 } as const;

@@ -67,7 +67,7 @@ export function MobileHeader() {
         </Link>
 
         <div className="-mr-2 flex items-center gap-1">
-          <ThemeToggle className="size-9" />
+          <ThemeToggle className="mr-1" />
           <button
             ref={buttonRef}
             type="button"

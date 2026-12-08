@@ -17,6 +17,7 @@ export const nav = [
   { href: "/", label: "Home", shortcut: "1" },
   { href: "/writing", label: "Writing", shortcut: "2" },
   { href: "/work", label: "Work", shortcut: "3" },
+  { href: "/bookmarks", label: "Bookmarks", shortcut: "4" },
 ] as const;
 
 export const links = [
