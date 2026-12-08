@@ -20,7 +20,10 @@ const token = process.env.RAINDROP_ACCESS_TOKEN;
  * Raindrop has no webhooks, so the site checks back on its own: new bookmarks
  * and collections you make public show up within ~15 minutes.
  */
-const fresh = { stale: 300, revalidate: 900, expire: 86_400 };
+const fresh =
+  process.env.NODE_ENV === "development"
+    ? { stale: 300, revalidate: 1, expire: 300 } // stays prerenderable; refetches in the background after 1s
+    : { stale: 300, revalidate: 900, expire: 86_400 };
 
 /** Raindrop's maximum page size. */
 export const PAGE_SIZE = 50;

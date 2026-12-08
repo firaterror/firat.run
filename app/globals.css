@@ -13,6 +13,7 @@
   --text: #f2f2f3;
   --text-2: #a8a8ad; /* body copy */
   --text-3: #6d6d73; /* meta, dates */
+  --text-prose: #cfcfd3; /* long-form reading: brighter than body copy, still below headings */
   --line: rgb(255 255 255 / 0.075);
   --line-strong: rgb(255 255 255 / 0.15);
   --material: rgb(19 19 21 / 0.7);
@@ -28,6 +29,7 @@
   --text: #1d1d1f;
   --text-2: #55555a;
   --text-3: #8a8a8f;
+  --text-prose: #36363a;
   --line: rgb(0 0 0 / 0.075);
   --line-strong: rgb(0 0 0 / 0.14);
   --material: rgb(251 251 250 / 0.72);
@@ -71,6 +73,7 @@
   :root {
     --text-2: var(--text);
     --text-3: var(--text-2);
+    --text-prose: var(--text);
     --line: var(--line-strong);
   }
 }
@@ -170,7 +173,7 @@ body {
 .prose {
   font-size: 1rem;
   line-height: 1.72;
-  color: var(--text-2);
+  color: var(--text-prose);
 }
 .prose > * + * {
   margin-top: 1.15em;

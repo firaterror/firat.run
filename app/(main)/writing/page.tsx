@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { RssIcon } from "@/components/icons";
-import { PostArchive } from "@/components/post-list";
 import { External, PageHeader } from "@/components/ui";
+import { WritingArchive } from "@/components/writing-archive";
 import { getPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default async function WritingPage() {
         Security write-ups after disclosure, and notes from building software.
       </PageHeader>
 
-      <PostArchive posts={posts} />
+      <WritingArchive posts={posts} />
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[13px] text-fg-3">
         <span>

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "@/components/icons";
+import { Markdown } from "@/components/markdown";
 import { RichText } from "@/components/rich-text";
 import { getPost, getPosts } from "@/lib/content";
-import { formatLongDate } from "@/lib/format";
+import { formatLongDate, slugify } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -75,10 +76,21 @@ async function Post({ params }: { params: PageProps<"/writing/[slug]">["params"]
           <time dateTime={post.date}>{formatLongDate(post.date)}</time>
           <span className="px-1.5">·</span>
           {post.readingMinutes} min read
+          {post.category && (
+            <>
+              <span className="px-1.5">·</span>
+              <Link
+                href={`/writing?category=${slugify(post.category)}`}
+                className="transition-colors hover:text-fg"
+              >
+                {post.category}
+              </Link>
+            </>
+          )}
         </p>
       </header>
 
-      {post.body && <RichText document={post.body} />}
+      {post.markdown ? <Markdown source={post.markdown} /> : post.body && <RichText document={post.body} />}
 
       <footer className="mt-16 flex items-center justify-between border-t border-line pt-6 text-[13px] text-fg-3">
         <Link href="/writing" className="transition-colors hover:text-fg">

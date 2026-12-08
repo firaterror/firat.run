@@ -15,7 +15,8 @@ export async function GET() {
       <link>${esc(url)}</link>
       <guid>${esc(url)}</guid>
       <pubDate>${new Date(p.date).toUTCString()}</pubDate>
-      <description>${esc(p.excerpt)}</description>
+      <description>${esc(p.excerpt)}</description>${p.category ? `
+      <category>${esc(p.category)}</category>` : ""}
     </item>`;
     })
     .join("\n");

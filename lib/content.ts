@@ -10,8 +10,10 @@ import { cacheLife, cacheTag } from "next/cache";
  *   slug           Short text   (required, unique)
  *   excerpt        Long text
  *   publishedDate  Date & time  (required)
- *   body           Rich text
+ *   markdown       Long text    (optional; Markdown editor. Used instead of body when filled in)
+ *   body           Rich text    (older posts; ignored when markdown is filled in)
  *   externalUrl    Short text   (optional; set it for posts published elsewhere, e.g. Medium)
+ *   category       Short text   (optional; e.g. "Bug bounty", "TryHackMe". Becomes a filter tab on /writing)
  */
 type PostSkeleton = {
   contentTypeId: "post";
@@ -20,8 +22,10 @@ type PostSkeleton = {
     slug: EntryFieldTypes.Symbol;
     excerpt?: EntryFieldTypes.Text;
     publishedDate: EntryFieldTypes.Date;
+    markdown?: EntryFieldTypes.Text;
     body?: EntryFieldTypes.RichText;
     externalUrl?: EntryFieldTypes.Symbol;
+    category?: EntryFieldTypes.Symbol;
   };
 };
 
@@ -30,8 +34,10 @@ export type Post = {
   slug: string;
   excerpt: string;
   date: string; // ISO
+  markdown: string | null;
   body: Document | null;
   externalUrl: string | null;
+  category: string | null;
   readingMinutes: number;
 };
 
@@ -50,7 +56,13 @@ const client = isContentfulConfigured
 
 export async function getPosts(): Promise<Post[]> {
   "use cache";
-  cacheLife("hours");
+  // Locally, edits show up on the next refresh (or two). Expire must stay at 5+ minutes,
+  // or Next treats the data as uncached and the route stops being prerenderable.
+  cacheLife(
+    process.env.NODE_ENV === "development"
+      ? { stale: 300, revalidate: 1, expire: 300 } // stays prerenderable; refetches in the background after 1s
+      : { stale: 300, revalidate: 3600, expire: 86_400 }, // same as the "hours" preset
+  );
   cacheTag("posts");
 
   if (!client) return samplePosts;
@@ -63,15 +75,20 @@ export async function getPosts(): Promise<Post[]> {
 
   return res.items.map((item) => {
     const f = item.fields;
-    const body = (f.body as Document | undefined) ?? null;
+    // `body` may also have been recreated as a Long text (Markdown) field; accept either shape.
+    const raw = f.body as unknown;
+    const markdown = (f.markdown as string | undefined)?.trim() || (typeof raw === "string" ? raw.trim() : "") || null;
+    const body = !markdown && raw && typeof raw === "object" ? (raw as Document) : null;
     return {
       title: f.title,
       slug: f.slug,
       excerpt: f.excerpt ?? "",
       date: f.publishedDate,
+      markdown,
       body,
       externalUrl: f.externalUrl ?? null,
-      readingMinutes: readingMinutes(body),
+      category: f.category?.trim() || null,
+      readingMinutes: readingMinutes(markdown ?? body),
     };
   });
 }
@@ -88,8 +105,8 @@ function plainText(node: unknown): string {
   return (n.content ?? []).map(plainText).join(" ");
 }
 
-function readingMinutes(doc: Document | null) {
-  const words = plainText(doc).split(/\s+/).filter(Boolean).length;
+function readingMinutes(content: string | Document | null) {
+  const words = (typeof content === "string" ? content : plainText(content)).split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
 }
 
@@ -144,8 +161,10 @@ const samplePosts: Post[] = [
     slug: "sample-post",
     excerpt: "A placeholder shown until Contentful is connected.",
     date: "2026-12-01T00:00:00.000Z",
+    markdown: null,
     body: sampleBody,
     externalUrl: null,
+    category: "Notes",
     readingMinutes: readingMinutes(sampleBody),
   },
 ];

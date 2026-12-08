@@ -3,12 +3,23 @@ import type { Post } from "@/lib/content";
 import { formatShortDate, yearOf } from "@/lib/format";
 import { ArrowUpRight } from "./icons";
 
-function PostRow({ post, showYear = false }: { post: Post; showYear?: boolean }) {
+function PostRow({
+  post,
+  showYear = false,
+  showCategory = false,
+}: {
+  post: Post;
+  showYear?: boolean;
+  showCategory?: boolean;
+}) {
   const inner = (
     <>
       <span className="min-w-0 flex-1 text-[15px] font-[450] text-fg">
         {post.title}
         {post.externalUrl && <ArrowUpRight className="ml-1 inline-block align-[-1px] text-fg-3" />}
+        {showCategory && post.category && (
+          <span className="ml-2 text-[14px] font-normal whitespace-nowrap text-fg-3">{post.category}</span>
+        )}
       </span>
       <time dateTime={post.date} className="nums shrink-0 text-[13px] text-fg-3">
         {showYear ? `${formatShortDate(post.date)}, ${yearOf(post.date)}` : formatShortDate(post.date)}
@@ -36,7 +47,7 @@ export function PostList({ posts }: { posts: Post[] }) {
     <ul>
       {posts.map((post) => (
         <li key={post.slug}>
-          <PostRow post={post} showYear />
+          <PostRow post={post} showYear showCategory />
         </li>
       ))}
     </ul>
@@ -56,7 +67,7 @@ export function PostArchive({ posts }: { posts: Post[] }) {
       {[...groups].map(([year, items]) => (
         <section key={year} className="grid border-b border-line py-3 sm:grid-cols-[5rem_1fr]">
           <h2 className="nums pt-2 pb-1 text-[13px] text-fg-3 sm:pb-0">{year}</h2>
-          <ul>
+          <ul className="divide-y divide-line">
             {items.map((post) => (
               <li key={post.slug}>
                 <PostRow post={post} />
