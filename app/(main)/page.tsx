@@ -18,22 +18,14 @@ export default async function Home() {
   return (
     <>
       <h1 className="max-w-[30ch] text-[24px] leading-[1.25] font-semibold tracking-[-0.024em] text-balance text-fg sm:text-[26px]">
-        I find security vulnerabilities, and build software that holds up.
+        Firat Yilmaz.
       </h1>
 
       <div className="mt-6 space-y-4 text-[15.5px] leading-[1.7] text-pretty text-fg-2">
         <p>
-          I’m Firat, a Computer Engineering student at Algonquin College in Ottawa. I have over {years} years of hands-on manual penetration testing experience
+          I’m a Computer Engineering student at Algonquin College in Ottawa. I have over {years} years of hands-on manual penetration testing experience
           and have reported vulnerabilities to more than 30 companies through bug bounty and disclosure programs. My primary areas of focus include XSS,
-          race conditions, IDOR, broken object-level authorization, and account takeovers.
-        </p>
-        <p>
-          Knowing how things break changed how I build them. Lately that’s{" "}
-          <Link href="/work#sistem" className="link">
-            Sistem
-          </Link>
-          , an AI sales-execution product where I built auth, onboarding, billing and admin on Next.js,
-          Supabase and Stripe.
+          race conditions, IDOR, broken object-level authorization, and account takeovers. When i am not breaking things, i build things.
         </p>
       </div>
 
